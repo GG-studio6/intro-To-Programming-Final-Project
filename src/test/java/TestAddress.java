@@ -1,4 +1,5 @@
 import org.example.Address;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -14,7 +15,12 @@ public class TestAddress {
         String city = "Edmonton";
         Address.Province province = Address.Province.AB;
         String postalCode = "T5J3N2";
+
         Address address = new Address(streetNO, streetName, city, province, postalCode);
-        System.out.println(address);
+        Assertions.assertEquals(streetNO, address.getStreetNo());
+        Assertions.assertEquals(streetName, address.getStreet());
+        Assertions.assertEquals(city, address.getCity());
+        Assertions.assertEquals(province, address.getProvince());
+        Assertions.assertEquals(postalCode, address.getPostalCode());
     }
 }
