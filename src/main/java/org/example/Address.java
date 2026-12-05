@@ -5,6 +5,15 @@
 
 package org.example;
 
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
+
+@ToString
+@EqualsAndHashCode
+@Getter
+@Setter
 public class Address {
     private int streetNo;
     private String street;
@@ -55,7 +64,7 @@ public class Address {
      * If the parameter 'postalCode' is invalid,
      * then set every field to null except for
      * the field 'streetNo,' which will equal to
-     * zero. 
+     * zero.
      */
     public Address(int streetNo, String street, String city, Province province, String postalCode) {
         if (isPostalCodeValid(postalCode)) {
