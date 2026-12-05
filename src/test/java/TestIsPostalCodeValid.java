@@ -9,12 +9,12 @@ import org.junit.jupiter.api.Test;
  */
 
 public class TestIsPostalCodeValid {
-    @Test
-    public void testIsPostalCodeValid1() {
-        String originalP = "a1b2b3";
-        boolean postalCode = Address.isPostalCodeValid(originalP);
-        boolean expectedPostalCode = true;
-        boolean actualPostalCode = Address.isPostalCodeValid(originalP);
-        Assertions.assertEquals(expectedPostalCode, actualPostalCode);
-    }
+   @Test
+   public void testIsPostalCodeValid1() {
+       String postalCode = "a1b2c3";
+       boolean orignalCode = Address.isPostalCodeValid(postalCode);
+       boolean expected = true;
+       boolean actual = Address.isPostalCodeValid(postalCode);
+       Assertions.assertEquals(expected, actual);
+   }
 }
