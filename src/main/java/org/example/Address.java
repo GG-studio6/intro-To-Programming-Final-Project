@@ -46,4 +46,25 @@ public class Address {
         }
         return true;
     }
+
+    /**
+     * An all argument Constructor that fist checks if the parameter
+     * 'postalCode' is valid or not, then set all fields with the field of
+     * postal code having all its characters in uppercase.
+     */
+    public Address(int streetNo, String street, String city, Province province, String postalCode) {
+        if (isPostalCodeValid(postalCode)) {
+            this.streetNo = streetNo;
+            this.street = street;
+            this.city = city;
+            this.province = province;
+            this.postalCode = postalCode.toUpperCase(); // this brings all the characters in the 'postalCode' field to uppercase.
+        } else {
+            this.streetNo = 0;
+            this.street = null;
+            this.city = null;
+            this.province = null;
+            this.postalCode = null;
+        }
+    }
 }
