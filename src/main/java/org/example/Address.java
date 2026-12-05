@@ -49,8 +49,13 @@ public class Address {
 
     /**
      * An all argument Constructor that fist checks if the parameter
-     * 'postalCode' is valid or not, then set all fields with the field of
-     * postal code having all its characters in uppercase.
+     * 'postalCode' is valid or not, if its valid,
+     * set all fields with the field of postal code
+     * having all its characters in uppercase.
+     * If the parameter 'postalCode' is invalid,
+     * then set every field to null except for
+     * the field 'streetNo,' which will equal to
+     * zero. 
      */
     public Address(int streetNo, String street, String city, Province province, String postalCode) {
         if (isPostalCodeValid(postalCode)) {
