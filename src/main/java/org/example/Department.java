@@ -6,7 +6,6 @@ package org.example;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
-import lombok.Setter;
 import lombok.ToString;
 
 @ToString
@@ -14,7 +13,7 @@ import lombok.ToString;
 @Getter
 public class Department {
     private String departmentId;  // this increases automatically
-    @Setter private String departmentName;
+     private String departmentName;
 
     public static int nextId = 1;
 
