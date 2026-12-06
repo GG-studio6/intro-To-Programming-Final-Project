@@ -4,6 +4,7 @@
  */
 package org.example;
 
+import jdk.jshell.execution.Util;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
@@ -56,5 +57,18 @@ public class Department {
             }
         }
         return true;
+    }
+
+    /**
+     * this is a setter for the field 'departmentName'
+     * @param departmentName
+     */
+    public void setDepartmentName(String departmentName) {
+        if (isDepartmentNameValid(departmentName)) {
+            this.departmentName = departmentName;
+        }
+        else  {
+            this.departmentName = null;
+        }
     }
 }
