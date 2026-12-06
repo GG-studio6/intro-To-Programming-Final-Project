@@ -10,8 +10,21 @@ public class Department {
 
     public static int nextId = 1;
 
+    /**
+     * This is a Constructor. If the departmentName is
+     * invalid, it will create the object with everything as
+     * null.
+     * @param departmentName original name of the department
+     * @return if
+     */
     public Department(String departmentName) {
-        this.departmentId = departmentName.formatted("02%", nextId++);
+        if (isDepartmentNameValid(departmentName)) {
+            this.departmentId = String.format("D%02d", nextId++);
+            this.departmentName = departmentName;
+        } else  {
+            this.departmentId = null;
+            this.departmentName = null;
+        }
     }
 
     /**
