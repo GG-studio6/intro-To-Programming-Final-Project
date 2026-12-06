@@ -4,9 +4,17 @@
  */
 package org.example;
 
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
+
+@ToString
+@EqualsAndHashCode
+@Getter
 public class Department {
     private String departmentId;  // this increases automatically
-    private String departmentName;
+    @Setter private String departmentName;
 
     public static int nextId = 1;
 
@@ -18,7 +26,7 @@ public class Department {
      * @return If 'departmentName' is invalid, it will
      * create the object with everything as null. If it's valid,
      * it will create the object normally where 'departmentId'
-     * increase by 1 and 'departmentName' stays the same. 
+     * increase by 1 and 'departmentName' stays the same.
      */
     public Department(String departmentName) {
         if (isDepartmentNameValid(departmentName)) {
