@@ -15,7 +15,10 @@ public class Department {
      * invalid, it will create the object with everything as
      * null.
      * @param departmentName original name of the department
-     * @return if
+     * @return If 'departmentName' is invalid, it will
+     * create the object with everything as null. If it's valid,
+     * it will create the object normally where 'departmentId'
+     * increase by 1 and 'departmentName' stays the same. 
      */
     public Department(String departmentName) {
         if (isDepartmentNameValid(departmentName)) {
