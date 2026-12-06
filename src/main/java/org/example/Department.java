@@ -4,6 +4,13 @@
  */
 package org.example;
 
-
 public class Department {
+    private String departmentId;  // this increases automatically
+    private String departmentName;
+
+    public static int nextId = 0;
+
+    public Department(String departmentName) {
+        this.departmentId = departmentName.formatted("02%", nextId++);
+    }
 }
