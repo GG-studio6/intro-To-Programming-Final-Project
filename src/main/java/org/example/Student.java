@@ -43,4 +43,21 @@ public class Student {
         return true;
     }
 
+    /**
+     * This is a method that removes the course from the Student's registeredCourses list
+     * registeredStudent list. list. If the course is not registered yet
+     * (not in the student's registeredCourses list), directly returns false without removing anything.
+     * @param course original course student want to drop
+     * @return show that student dropped the course
+     */
+    public boolean dropCourse(Course course) {
+        if (course == null || !registeredCourses.contains(course) ) {
+            return false;
+        }
+        registeredCourses.remove(course);
+        course.dropStudent(this);
+        return true;
+    }
+    
+
 }
