@@ -1,6 +1,7 @@
 import org.example.Department;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -13,5 +14,11 @@ public class TestDepartmentAndIsDepartmentValid {
     public void testIsDepartmentValid(){
         assertTrue(Department.isDepartmentNameValid("ComputerScience"));
         assertTrue(Department.isDepartmentNameValid("Math"));
+    }
+    @Test
+    public void testDepartment(){
+        Department department = new Department("ComputerScienceAndMath");
+        assertEquals("D01", department.getDepartmentId());
+        assertEquals("ComputerScienceAndMath", department.getDepartmentName());
     }
 }
