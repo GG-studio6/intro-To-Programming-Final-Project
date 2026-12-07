@@ -19,6 +19,28 @@ public class Student {
     public static int nextId = 1;
 
     public enum Gender {
-        MALE, FEMALE    
+        MALE, FEMALE
     }
+
+    /**
+     * This is a method that registers a student for a course. When student
+     * register, 'null' will aper for the scores of each assignment of the
+     * Course.If the course is already registered
+     * (exists in the student's registeredCourses list),
+     * directly returns false without adding anything.
+     * @param course course student wants to register
+     * @return show that student is registered for Course.
+     */
+    public boolean registerCourse (Course course) {
+        if (course == null || registeredCourses.contains(course) ) { // This checks if the course is already registered.
+         return false;
+     }
+        // this added the course to student's registered courses list.
+        registeredCourses.add(course);
+
+        // this adds the student to the course's registered course list.
+        course.registerStudent(this);
+        return true;
+    }
+
 }
