@@ -17,4 +17,8 @@ public class Student {
     private ArrayList<Course> registeredCourses;
 
     public static int nextId = 1;
+
+    public enum Gender {
+        MALE, FEMALE    
+    }
 }
