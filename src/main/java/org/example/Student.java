@@ -73,8 +73,10 @@ public class Student {
         this.registeredCourses = new ArrayList<>();
     }
 
-    public String setStudentName (String studentName) {
-        if (studentName == null || studentName.trim().isEmpty()) {
+
+     // this is a custom setter for studentName
+    public void setStudentName (String studentName) {
+        if (studentName != null && !studentName.trim().isEmpty()) {
             this.studentName = Util.toTitleCase(studentName);
         } else  {
             this.studentName = null;
