@@ -3,13 +3,18 @@
  * Student Id: 2676028
  */
 
-
 package org.example;
 
 import jdk.jshell.execution.Util;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.ArrayList;
 
+@Getter
+@EqualsAndHashCode
+@Setter
 public class Student {
     private String studentId; // 6-digit, starts with a character and should increase automatically
     private String studentName;
