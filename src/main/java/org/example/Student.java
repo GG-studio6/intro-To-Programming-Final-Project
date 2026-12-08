@@ -6,6 +6,8 @@
 
 package org.example;
 
+import jdk.jshell.execution.Util;
+
 import java.util.ArrayList;
 
 public class Student {
@@ -58,6 +60,25 @@ public class Student {
         course.dropStudent(this);
         return true;
     }
-    
+
+    /**
+     * This is a Constructor with studentName, gender, address, and department.
+     */
+    public Student(String studentName, Gender gender, Address address, Department department) {
+        setStudentName(studentName);
+        this.studentId = String.format("S%05d", nextId++);
+        this.gender = gender;
+        this.address = address;
+        this.department = department;
+        this.registeredCourses = new ArrayList<>();
+    }
+
+    public String setStudentName (String studentName) {
+        if (studentName == null || studentName.trim().isEmpty()) {
+            this.studentName = Util.toTitleCase(studentName);
+        } else  {
+            this.studentName = null;
+        }
+    }
 
 }
