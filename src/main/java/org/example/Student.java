@@ -83,4 +83,13 @@ public class Student {
         }
     }
 
+    /**
+     * this converts student to a simple string with their Id, name, and department name.
+     * @return
+     */
+    public String toSimplifiedString() {
+        String deptName = (department != null) ? department.getDepartmentName() : "N/A";
+        return "Student Id " + studentId + ", Name " + studentName + ", Department " + deptName;
+    }
+
 }
