@@ -92,4 +92,29 @@ public class Student {
         return "Student Id " + studentId + ", Name " + studentName + ", Department " + deptName;
     }
 
+    @Override
+    public String toString() {
+        String deptName = (department != null) ? department.getDepartmentName() : "N/A";
+
+        String result = "Student [Id " + studentId + ", Name=" + studentName +
+                ", Gender=" + gender + ", Address=" + address + ", Department=" + deptName + "]" +
+                ", registeredCourses=[";
+
+        if (registeredCourses != null && !registeredCourses.isEmpty()) {
+            for (int i=0; i<registeredCourses.size(); i++) {
+                Course c = registeredCourses.get(i);
+                String courseDept = (c.getDepartment() != null) ? c.getDepartment().getDepartmentName() : "N/A";
+
+                result += "{CourseId=" + c.getCourseId() +
+                        ", CourseName=" + c.getCourseName() +
+                        ", DepartmentName=" + courseDept + "}";
+
+                if (i < registeredCourses.size() - 1) {
+                    result += ", ";
+                }
+            }
+        }
+        result += "]";
+        return result;
+    }
 }
