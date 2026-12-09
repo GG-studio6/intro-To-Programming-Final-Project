@@ -112,7 +112,7 @@ public class Course {
         Assignment assignment = new Assignment(assignmentName, weight);
 
         ArrayList<Integer> initialScore = new ArrayList<>();
-        for (int i = 0; i <= registeredStudents.size(); i++) {
+        for (int i = 0; i < registeredStudents.size(); i++) {
             initialScore.add(null);
         }
         assignment.setScores(initialScore);
@@ -142,4 +142,66 @@ public class Course {
             finalScores.add(average);
         }
     }
-}
+
+    /**
+     * This method displays a formatted table of assignment scores,
+     * final scores, and assignment averages for all registered student
+     */
+    public void displayScores() {
+        String deptId = (department != null && department.getDepartmentId() != null)
+                ? department.getDepartmentId()
+                : "N/A";
+        System.out.println("Course: " + courseName + " (" + courseId + ") [Dept: " + deptId + "]");
+
+        if (registeredStudents == null || registeredStudents.isEmpty()) {
+            System.out.println("No registered students.");
+            return;
+        }
+
+        int[] averages = calcStudentAverageScore();
+
+        // Header row
+        System.out.printf("%-22s", "Student");
+        if (assignments != null) {
+            for (Assignment a : assignments) {
+                if (a != null) {
+                    System.out.printf("%16s", a.getAssignmentName());
+                }
+            }
+        }
+        System.out.printf("%15s%n", "Final Score");
+
+        // Student rows
+        for (int s = 0; s < registeredStudents.size(); s++) {
+            Student student = registeredStudents.get(s);
+            String name = (student != null) ? student.getStudentName() : "Unknown";
+            System.out.printf("%-22s", name);
+
+            if (assignments != null) {
+                for (Assignment a : assignments) {
+                    Integer score = (a != null && a.getScores() != null && s < a.getScores().size())
+                            ? a.getScores().get(s)
+                            : null;
+                    System.out.printf("%16s", score != null ? score : "-");
+                }
+            }
+
+                int finalScore = (finalScores != null && s < finalScores.size() && finalScores.get(s) != null)
+                        ? finalScores.get(s)
+                        : averages[s];
+                System.out.printf("%15d%n", finalScore);
+            }
+
+            // Assignment averages row
+            System.out.printf("%-22s", "Average");
+            if (assignments != null) {
+                for (Assignment a : assignments) {
+                    if (a != null) {
+                        System.out.printf("%16.1f", a.calcAssignmentAvg());
+                    }
+                }
+            }
+            System.out.println();
+        }
+    }
+
