@@ -22,8 +22,8 @@ public class Course {
      * course equals to 100%
      * @return True if they equal 100% and false if not.
      */
-    public static boolean isAssignmentWeightValid() {
-        if (Assignment == null || assignment.isEmpty()) {
+    public boolean isAssignmentWeightValid() {
+        if (assignments == null || assignments.isEmpty()) {
             return false;
         }
 
