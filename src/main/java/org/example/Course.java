@@ -93,4 +93,30 @@ public class Course {
             }
             return averages;
     }
+
+    /**
+     * This is a method that adds a new assignment to a course and initialize
+     * a null score slot for every student currently registered in the course
+     */
+    public boolean addAssignment(String assignmentName, double weight) {
+        if (assignmentName == null || assignmentName.isEmpty() ||  weight <= 0) {
+            return false;
+        }
+        if (assignments == null) {
+            assignments = new ArrayList<>();
+        }
+        if (registeredStudents == null) {
+            registeredStudents = new ArrayList<>();
+        }
+
+        Assignment assignment = new Assignment(assignmentName, weight);
+
+        ArrayList<Integer> initialScore = new ArrayList<>();
+        for (int i = 0; i <= registeredStudents.size(); i++) {
+            initialScore.add(null);
+        }
+        assignment.setScores(initialScore);
+        assignments.add(assignment);
+        return true;
+    }
 }
