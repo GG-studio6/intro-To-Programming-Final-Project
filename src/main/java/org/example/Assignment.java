@@ -1,5 +1,9 @@
 package org.example;
 
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.ArrayList;
 import java.util.Random;
 
@@ -7,6 +11,9 @@ import java.util.Random;
  * Author: Geewant Khanal
  * Student Id: 2676028
  */
+@Getter
+@Setter
+@EqualsAndHashCode
 public class Assignment {
     private String assignmentId;
     private String assignmentName;
@@ -14,6 +21,13 @@ public class Assignment {
     private ArrayList<Integer> scores;
 
     public static int nextId = 1;
+
+    public Assignment(String assignmentName, double weight) {
+        this.assignmentId = String.format("A%02d", nextId++); // this increases assignmentId automatically
+        setAssignmentName(assignmentName);
+        this.weight = weight;
+        this.scores = new ArrayList<>();
+    }
 
     /**
      * This is a method that calculates the average score for the assignment
