@@ -1,12 +1,18 @@
 package org.example;
 
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.ArrayList;
 
 /**
  * Author: Geewant Khanal
  * Student Id: 2676028
  */
-
+@Getter
+@Setter
+@EqualsAndHashCode
 public class Course {
     private String courseId;
     private String courseName;
@@ -212,9 +218,60 @@ public class Course {
             String simplifingString = (department != null)
                     ? department.getDepartmentName() : "N/A";
             return "Course [ID=" + courseId +
-                    ", Name=" + courseName + 
+                    ", Name=" + courseName +
                     ", Credits=" + credits +
                     ", Department=" + department +"]";
         }
-    }
 
+    /**
+     * This is a method that converts a course to a string that contains
+     * the courseId, the courseName,the credits, the departmentName,
+     * the assignments, the registeredStudents(only the studentId, the studentName and the departmentName),
+     * and a line to show if the current isAssignmentWeightValid is valid or not.
+     */
+    @Override
+    public String toString() {
+        String deptName = (department != null) ? department.getDepartmentName() : "N/A";
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("Course [ID=").append(courseId)
+                .append(", Name=").append(courseName)
+                .append(", Credits=").append(credits)
+                .append(", Department=").append(deptName)
+                .append(", Assignments=[");
+
+        if (assignments != null) {
+            for (int i = 0; i < assignments.size(); i++) {
+                sb.append(assignments.get(i));
+                if (i < assignments.size() - 1) {
+                    sb.append(", ");
+                }
+            }
+        }
+
+        sb.append("], Registered Students=[");
+
+        if (registeredStudents != null) {
+            for (int i = 0; i < registeredStudents.size(); i++) {
+                Student st = registeredStudents.get(i);
+                if (st != null) {
+                    String stDept = (st.getDepartment() != null)
+                            ? st.getDepartment().getDepartmentName()
+                            : "N/A";
+                    sb.append("{StudentId=").append(st.getStudentId())
+                            .append(", StudentName=").append(st.getStudentName())
+                            .append(", DepartmentName=").append(stDept)
+                            .append("}");
+                } else {
+                    sb.append("null");
+                }
+                if (i < registeredStudents.size() - 1) {
+                    sb.append(", ");
+                }
+            }
+        }
+
+        sb.append("], WeightValid=").append(isAssignmentWeightValid()).append("]");
+        return sb.toString();
+    }
+}
