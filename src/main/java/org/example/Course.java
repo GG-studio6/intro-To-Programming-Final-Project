@@ -122,8 +122,8 @@ public class Course {
 
     /**
      * This is a method that generates random scores for every assigment
-     * in the course and updates the finalScore list each student's weight
-     * average.
+     * in the course and updates the finalScore list with each student's
+     * weighted average.
      */
     public void generateScores() {
         if (assignments != null) {
