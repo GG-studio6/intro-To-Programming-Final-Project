@@ -14,6 +14,7 @@ public class Course {
     private Department department;
     private ArrayList<Assignment> assignments;
     private ArrayList<Student> registeredStudents;
+    private ArrayList<Integer> finalScores;
 
     public static int nextId = 1;
 
@@ -34,5 +35,29 @@ public class Course {
             }
         }
         return Math.abs(totalWeight - 100.0) < 0.0001 ;
+    }
+
+    /**
+     * This is a method that adds a student to the course and also
+     * a new null element to each assignment and for the final score.
+     * @param student
+     * @return
+     */
+    public boolean registerStudent(Student student) {
+        if (student == null || registeredStudents.contains(student)) {
+            return false;
+        }
+        registeredStudents.add(student);
+        finalScores.add(null);
+
+        for (Assignment assignment : assignments) {
+            if (assignment != null) {
+                assignment.getScores().add(null);
+            }
+        }
+        if (student.getRegisteredCourses() != null && !student.getRegisteredCourses().contains(this)) {
+            student.getRegisteredCourses().add(this);
+        }
+        return true;
     }
 }
