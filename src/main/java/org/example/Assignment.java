@@ -62,4 +62,11 @@ public class Assignment {
             scores.set(i, score);
         }
     }
+
+    @Override
+    public String toString() {
+        return "Assignment [ID=" + assignmentId +
+                ", name=" + assignmentName +
+                ", weight=" + weight +"]";
+    }
 }
