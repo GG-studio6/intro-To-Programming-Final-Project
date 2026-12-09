@@ -60,4 +60,37 @@ public class Course {
         }
         return true;
     }
+
+    /**
+     * This is a method that calculates the weighted average of a student
+     * @return the weighted average of a student
+     */
+    public int[] calcStudentAverageScore() {
+        if (registeredStudents == null || registeredStudents.isEmpty()) {
+            return new int[0];
+        }
+
+        int[] averages = new int[registeredStudents.size()];
+
+        if (assignments == null || assignments.isEmpty()) {
+            return averages; // all 0s
+        }
+
+        for (int i = 0; i < registeredStudents.size(); i++) {
+            double weightSum = 0.0;
+
+            for (Assignment assignment : assignments) {
+                if (assignment == null || assignment.getScores() == null || i >= assignment.getScores().size()) {
+                    continue;
+                }
+                Integer score = assignment.getScores().get(i);
+                    if (score != null) {
+                        weightSum += score * (assignment.getWeight() / 100.0);
+                    }
+                }
+
+                averages[i] = (int) Math.round(weightSum);
+            }
+            return averages;
+    }
 }
