@@ -99,7 +99,7 @@ public class Student {
 
     @Override
     /**
-     * Detailed toString 
+     * Detailed toString
      */
     public String toString() {
         String deptName = (department != null) ? department.getDepartmentName() : "N/A";
