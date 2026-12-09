@@ -203,6 +203,18 @@ public class Course {
             }
             System.out.println();
         }
-        
+
+    /**
+     * This is a method that converts the course into a simplified string
+     * with ID, name, credits, and department.
+     */
+    public String toSimplifiedString() {
+            String simplifingString = (department != null)
+                    ? department.getDepartmentName() : "N/A";
+            return "Course [ID=" + courseId +
+                    ", Name=" + courseName + 
+                    ", Credits=" + credits +
+                    ", Department=" + department +"]";
+        }
     }
 
