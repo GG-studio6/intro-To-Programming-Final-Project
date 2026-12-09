@@ -119,4 +119,27 @@ public class Course {
         assignments.add(assignment);
         return true;
     }
+
+    /**
+     * This is a method that generates random scores for every assigment
+     * in the course and updates the finalScore list each student's weight
+     * average.
+     */
+    public void generateScores() {
+        if (assignments != null) {
+            for (Assignment assignment : assignments) {
+                if (assignment != null) {
+                    assignment.generateRandomScores();
+                }
+            }
+        }
+        int[] averages = calcStudentAverageScore();
+        if (finalScores == null) {
+            finalScores = new ArrayList<>();
+        }
+        finalScores.clear();
+        for (int average : averages) {
+            finalScores.add(average);
+        }
+    }
 }
