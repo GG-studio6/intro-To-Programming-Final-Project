@@ -58,11 +58,13 @@ public class Student {
      * @return show that student dropped the course
      */
     public boolean dropCourse(Course course) {
-        if (course == null || !registeredCourses.contains(course) ) {
+        if (course == null ||registeredCourses == null || !registeredCourses.contains(course) ) {
             return false;
         }
         registeredCourses.remove(course);
-        course.dropStudent(this);
+        if (course.getRegisteredStudents() != null && course.getRegisteredStudents().contains(this)) {
+            course.getRegisteredStudents().remove(this);
+        }
         return true;
     }
 
