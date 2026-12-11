@@ -18,7 +18,7 @@ public class Util {
       String[] words = str.split(" ");
       for (int i = 0; i < words.length; i++) {
           if (!words[i].isEmpty()) {
-              words[i] = words[i].substring(0, 1).toUpperCase() + words[i].substring(0,1).toUpperCase()
+              words[i] = words[i].substring(0,1).toUpperCase()
               + words[i].substring(1).toLowerCase(Locale.ROOT);
           }
       }
