@@ -57,12 +57,18 @@ public class Student {
      * @return show that student dropped the course
      */
     public boolean dropCourse(Course course) {
-        if (course == null ||registeredCourses == null || !registeredCourses.contains(course) ) {
+        if (course == null || !registeredCourses.contains(course) ) {
             return false;
         }
         registeredCourses.remove(course);
-        if (course.getRegisteredStudents() != null && course.getRegisteredStudents().contains(this)) {
-            course.getRegisteredStudents().remove(this);
+
+        int index = course.getRegisteredStudents().indexOf(this);
+        if (index >= 0) {
+            course.getRegisteredStudents().remove(index);
+            course.getFinalScores().remove(index);
+            for (int i = 0; i < course.getAssignments().size(); i++) {
+                course.getAssignments().get(i).getScores().remove(index);
+            }
         }
         return true;
     }
@@ -72,7 +78,7 @@ public class Student {
      */
     public Student(String studentName, Gender gender, Address address, Department department) {
         setStudentName(studentName);
-        this.studentId = String.format("S%05d", nextId++);
+        this.studentId = String.format("S%06", nextId++);
         this.gender = gender;
         this.address = address;
         this.department = department;
