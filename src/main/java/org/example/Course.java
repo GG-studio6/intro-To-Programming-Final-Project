@@ -242,7 +242,7 @@ public class Course {
         String result = "Course ID:" + courseId + "\n";
         result += ", Name:" + courseName + "\n";
         result += ", Credits:" + credits + "\n";
-        result+= "Departemnt:" + deptName + "\n";
+        result+= "Department:" + deptName + "\n";
 
         // this adds the assignments
         result += "Assignments:\n";
@@ -250,7 +250,7 @@ public class Course {
             result += " " + registeredStudents.get(i).toSimplifiedString() + "\n";
         }
 
-        // this adds the student 
+        // this adds the student
         result += "Registered Students:\n";
         for (int i = 0; i < registeredStudents.size(); i++) {
             result += " " + registeredStudents.get(i).toSimplifiedString() + "\n";
