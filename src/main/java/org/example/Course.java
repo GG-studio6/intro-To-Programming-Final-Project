@@ -44,15 +44,9 @@ public class Course {
      * @return True if they equal 100% and false if not.
      */
     public boolean isAssignmentWeightValid() {
-        if (assignments == null || assignments.isEmpty()) {
-            return false;
-        }
-
         double totalWeight = 0.0;
-        for (Assignment assignment : assignments) {
-            if (assignment != null) {
-                totalWeight += assignment.getWeight();
-            }
+        for (int i = 0; i < assignments.size(); i++) {
+            totalWeight += assignments.get(i).getWeight();
         }
         return Math.abs(totalWeight - 100.0) < 0.0001 ;
     }
