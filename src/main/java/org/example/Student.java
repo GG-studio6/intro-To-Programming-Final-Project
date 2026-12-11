@@ -97,7 +97,6 @@ public class Student {
 
     /**
      * this converts student to a simple string with their Id, name, and department name.
-     * @return
      */
     public String toSimplifiedString() {
         String deptName = (department != null) ? department.getDepartmentName() : "N/A";
@@ -115,18 +114,16 @@ public class Student {
                 ", Gender=" + gender + ", Address=" + address + ", Department=" + deptName + "]" +
                 ", registeredCourses=[";
 
-        if (registeredCourses != null && !registeredCourses.isEmpty()) {
-            for (int i=0; i<registeredCourses.size(); i++) {
-                Course c = registeredCourses.get(i);
-                String courseDept = (c.getDepartment() != null) ? c.getDepartment().getDepartmentName() : "N/A";
+        for (int i = 0; i < registeredCourses.size(); i++) {
+            Course c = registeredCourses.get(i);
+            String CourseDept = (c.getDepartment() != null) ? c.getDepartment().getDepartmentName() : "N/A";
 
-                result += "{CourseId=" + c.getCourseId() +
-                        ", CourseName=" + c.getCourseName() +
-                        ", DepartmentName=" + courseDept + "}";
+            result += "{Course Id=" + c.getCourseId() +
+                    ", Course Name=" + c.getCourseName() +
+                    ", Department Name=" + deptName + "}";
 
-                if (i < registeredCourses.size() - 1) {
-                    result += ", ";
-                }
+            if (i < (registeredCourses.size() - 1)) {
+                result += ",";
             }
         }
         result += "]";
