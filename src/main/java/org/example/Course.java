@@ -25,6 +25,20 @@ public class Course {
     public static int nextId = 1;
 
     /**
+     * This is a constructor with course name, credits, and department
+     * the course Id is created automatically and all list start empty
+     */
+    public Course (String courseName, double credits, Department department) {
+        this.courseName = Util.toTitleCase(courseName);
+        this.credits = credits;
+        this.department = department;
+        this.courseId = String.format("C-%s-%02d",department.getDepartmentName(),nextId++);
+        this.assignments = new ArrayList<>();
+        this.registeredStudents = new ArrayList<>();
+        this.finalScores = new ArrayList<>();
+    }
+
+    /**
      * This is a helper method that checks if the sum of all the weighted assignments of a
      * course equals to 100%
      * @return True if they equal 100% and false if not.
