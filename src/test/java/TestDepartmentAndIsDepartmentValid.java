@@ -12,13 +12,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class TestDepartmentAndIsDepartmentValid {
     @Test
     public void testIsDepartmentValid(){
-        assertTrue(Department.isDepartmentNameValid("ComputerScience"));
+        assertTrue(Department.isDepartmentNameValid("Computer Science"));
         assertTrue(Department.isDepartmentNameValid("Math"));
     }
     @Test
     public void testDepartment(){
-        Department department = new Department("ComputerScienceAndMath");
+        Department department = new Department("Computer Science And Math");
         assertEquals("D01", department.getDepartmentId());
-        assertEquals("ComputerScienceAndMath", department.getDepartmentName());
+        assertEquals("Computer Science And Math", department.getDepartmentName());
     }
 }
