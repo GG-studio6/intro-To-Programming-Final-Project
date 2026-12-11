@@ -54,8 +54,8 @@ public class Course {
     /**
      * This is a method that adds a student to the course and also
      * a new null element to each assignment and for the final score.
-     * @param student
-     * @return
+     * @param student the student is added to course
+     * @return false if the student is null or already in the course and true if they are added.
      */
     public boolean registerStudent(Student student) {
         if (student == null || registeredStudents.contains(student)) {
@@ -63,14 +63,8 @@ public class Course {
         }
         registeredStudents.add(student);
         finalScores.add(null);
-
-        for (Assignment assignment : assignments) {
-            if (assignment != null) {
-                assignment.getScores().add(null);
-            }
-        }
-        if (student.getRegisteredCourses() != null && !student.getRegisteredCourses().contains(this)) {
-            student.getRegisteredCourses().add(this);
+        for (int i =0; i < assignments.size(); i++) {
+            assignments.get(i).getScores().add(null);
         }
         return true;
     }
