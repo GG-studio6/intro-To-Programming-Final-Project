@@ -32,7 +32,7 @@ public class Course {
         this.courseName = Util.toTitleCase(courseName);
         this.credits = credits;
         this.department = department;
-        this.courseId = String.format("C-%s-%02d",department.getDepartmentName(),nextId++);
+        this.courseId = String.format("C-%s-%02d",department.getDepartmentId(),nextId++);
         this.assignments = new ArrayList<>();
         this.registeredStudents = new ArrayList<>();
         this.finalScores = new ArrayList<>();
