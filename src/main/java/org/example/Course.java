@@ -231,47 +231,38 @@ public class Course {
      */
     @Override
     public String toString() {
-        String deptName = (department != null) ? department.getDepartmentName() : "N/A";
+        // this part gets the department name
+        String deptName;
+        if (department != null) {
+        deptName = department.getDepartmentName();
+        }  else {
+            deptName = "N/A";
+        }
+        // this part starts building the result
+        String result = "Course ID:" + courseId + "\n";
+        result += ", Name:" + courseName + "\n";
+        result += ", Credits:" + credits + "\n";
+        result+= "Departemnt:" + deptName + "\n";
 
-        StringBuilder sb = new StringBuilder();
-        sb.append("Course [ID=").append(courseId)
-                .append(", Name=").append(courseName)
-                .append(", Credits=").append(credits)
-                .append(", Department=").append(deptName)
-                .append(", Assignments=[");
-
-        if (assignments != null) {
-            for (int i = 0; i < assignments.size(); i++) {
-                sb.append(assignments.get(i));
-                if (i < assignments.size() - 1) {
-                    sb.append(", ");
-                }
-            }
+        // this adds the assignments
+        result += "Assignments:\n";
+        for (int i = 0; i < assignments.size(); i++) {
+            result += " " + registeredStudents.get(i).toSimplifiedString() + "\n";
         }
 
-        sb.append("], Registered Students=[");
-
-        if (registeredStudents != null) {
-            for (int i = 0; i < registeredStudents.size(); i++) {
-                Student st = registeredStudents.get(i);
-                if (st != null) {
-                    String stDept = (st.getDepartment() != null)
-                            ? st.getDepartment().getDepartmentName()
-                            : "N/A";
-                    sb.append("{StudentId=").append(st.getStudentId())
-                            .append(", StudentName=").append(st.getStudentName())
-                            .append(", DepartmentName=").append(stDept)
-                            .append("}");
-                } else {
-                    sb.append("null");
-                }
-                if (i < registeredStudents.size() - 1) {
-                    sb.append(", ");
-                }
-            }
+        // this adds the student 
+        result += "Registered Students:\n";
+        for (int i = 0; i < registeredStudents.size(); i++) {
+            result += " " + registeredStudents.get(i).toSimplifiedString() + "\n";
         }
 
-        sb.append("], WeightValid=").append(isAssignmentWeightValid()).append("]");
-        return sb.toString();
+        // this shows if the weights add up to 100
+        if (isAssignmentWeightValid()) {
+            result += "Assignment Weights are valid (total is 100%)";
+        } else {
+            result += "Assignment Weights are invalid (total is not 100%)";
+        }
+
+        return result;
     }
 }
