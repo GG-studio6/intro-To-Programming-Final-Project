@@ -58,7 +58,7 @@ public class Assignment {
         }
         Random random = new Random();
 
-        for (int i = 0; i <= scores.size(); i++) {
+        for (int i = 0; i < scores.size(); i++) {
             int randomNum = random.nextInt(11); //[0,10]
             int score;
 
