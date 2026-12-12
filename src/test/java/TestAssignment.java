@@ -29,4 +29,27 @@ public class TestAssignment {
         assertEquals("A01", a1.getAssignmentId());
         assertEquals("A02", a2.getAssignmentId());
     }
+
+    @Test
+    public void testCalcAssignmentAvg() {
+        Assignment a1 = new Assignment("Exam01", 100);
+        a1.getScores().add(80);
+        a1.getScores().add(90);
+        a1.getScores().add(70);
+        assertEquals(80.0,a1.calcAssignmentAvg());
+    }
+    @Test
+    public void testCalcAssignmentAvgIgnoreNull() {
+        Assignment a1 = new Assignment("Exam01", 100);
+        a1.getScores().add(80);
+        a1.getScores().add(90);
+        a1.getScores().add(70);
+        a1.getScores().add(null);
+        assertEquals(80.0,a1.calcAssignmentAvg());
+    }
+    @Test
+    public void testCalcAssignmentAvgNoScore() {
+        Assignment a1 = new Assignment("Exam01", 100);
+        assertEquals(0.0, a1.calcAssignmentAvg());
+    }
 }
