@@ -8,8 +8,7 @@ import org.example.Course;
 import org.example.Department;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class TestCourse {
     private Department department;
@@ -42,5 +41,15 @@ public class TestCourse {
         course.addAssignment("Final Exam", 50);
         assertTrue(course.isAssignmentWeightValid());
     }
+    @Test
+    public void testCourseIsAssignmentWeightValidTooLow() {
+        department = new Department("computer science");
+        address = new Address(143, "Jasper Ave",
+                "Edmonton" , Address.Province.AB, "T5J3N2");
+        course = new Course("programing 1", 3, department);
 
+        course.addAssignment("Test 01", 20);
+        course.addAssignment("Exam 01", 65);
+        assertFalse(course.isAssignmentWeightValid());
+    }
 }
