@@ -74,12 +74,25 @@ public class TestCourse {
                 "Edmonton" , Address.Province.AB, "T5J3N2");
         course = new Course("programing 1", 3, department);
 
-        course.addAssignment("Test 01", 50);
-        course.addAssignment("Test 02", 50);
         Student student = new Student("Geewant Khanal", Student.Gender.MALE, address, department);
 
         assertTrue(course.registerStudent(student));
         assertEquals(1,course.getRegisteredStudents().size());
         assertEquals(student,course.getRegisteredStudents().get(0));
+    }
+
+    @Test
+    public void testCourseRegisterStudentTwice() {
+        department = new Department("computer science");
+        address = new Address(143, "Jasper Ave",
+                "Edmonton" , Address.Province.AB, "T5J3N2");
+        course = new Course("programing 1", 3, department);
+
+        course.addAssignment("Test 01", 50);
+        course.addAssignment("Test 02", 50);
+        Student student = new Student("Geewant Khanal", Student.Gender.MALE, address, department);
+
+        assertTrue(course.registerStudent(student));
+        assertFalse(course.registerStudent(student));
     }
 }
