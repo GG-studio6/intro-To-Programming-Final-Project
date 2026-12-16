@@ -6,7 +6,6 @@
 import org.example.Address;
 import org.example.Course;
 import org.example.Department;
-import org.example.Student;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -29,6 +28,19 @@ public class TestCourse {
         assertEquals(department, course.getDepartment());
         assertEquals(3, course.getCredits());
         assertTrue(course.getAssignments().isEmpty());
+    }
+
+    @Test
+    public void testCourseIsAssignmentWeightValidTrue() {
+        department = new Department("computer science");
+        address = new Address(143, "Jasper Ave",
+                "Edmonton" , Address.Province.AB, "T5J3N2");
+        course = new Course("programing 1", 3, department);
+
+        course.addAssignment("Test 01", 20);
+        course.addAssignment("Test 02", 30);
+        course.addAssignment("Final Exam", 50);
+        assertTrue(course.isAssignmentWeightValid());
     }
 
 }
