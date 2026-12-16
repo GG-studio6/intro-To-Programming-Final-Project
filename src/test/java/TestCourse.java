@@ -14,7 +14,13 @@ import static org.junit.jupiter.api.Assertions.*;
 public class TestCourse {
     private Department department;
     private Address address;
-    private Course course;
+    private Course course; 
+
+    /* for the JUnit test of course, (aka TestCourse) 
+    if you where to test each method one by one, they would all pass thier tests.
+    But if u tried to test everthing in one shot, the 'testCourseToString' and the 'testCourseConstructor' gives out a faield test.
+    I wort this as a side note right between the fields and the first test method. I don't know why this happens."
+*/
 
     @Test
     public void testCourseConstructor() {
