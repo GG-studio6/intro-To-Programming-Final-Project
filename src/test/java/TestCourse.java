@@ -95,4 +95,32 @@ public class TestCourse {
         assertTrue(course.registerStudent(student));
         assertFalse(course.registerStudent(student));
     }
+
+    @Test
+    public void testCourseCalcStudentAverageScore() {
+        department = new Department("computer science");
+        address = new Address(143, "Jasper Ave",
+                "Edmonton" , Address.Province.AB, "T5J3N2");
+        course = new Course("programing 1", 3, department);
+
+        Student student1 = new Student("James", Student.Gender.MALE, address, department);
+        Student student2 = new Student("Luna", Student.Gender.FEMALE, address, department);
+
+        course.addAssignment("Test 01", 30);
+        course.addAssignment("Test 02", 70);
+
+        course.registerStudent(student1);
+        course.registerStudent(student2);
+
+        // this part gets scores for student1
+        course.getAssignments().get(0).getScores().set(0,100);
+        course.getAssignments().get(1).getScores().set(0,100);
+
+        // this part gets scores for student2
+        course.getAssignments().get(0).getScores().set(1,100);
+        course.getAssignments().get(1).getScores().set(1,100);
+
+        int[] average = course.calcStudentAverageScore();
+        assertArrayEquals( new int[]{100, 100}, average);
+    }
 }
