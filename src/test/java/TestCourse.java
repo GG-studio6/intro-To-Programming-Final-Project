@@ -6,6 +6,7 @@
 import org.example.Address;
 import org.example.Course;
 import org.example.Department;
+import org.example.Student;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -51,5 +52,34 @@ public class TestCourse {
         course.addAssignment("Test 01", 20);
         course.addAssignment("Exam 01", 65);
         assertFalse(course.isAssignmentWeightValid());
+    }
+
+    @Test
+    public void testCourseAddAssignment() {
+        department = new Department("computer science");
+        address = new Address(143, "Jasper Ave",
+                "Edmonton" , Address.Province.AB, "T5J3N2");
+        course = new Course("programing 1", 3, department);
+
+        assertTrue(course.addAssignment("Test 01", 20));
+        assertEquals(1,course.getAssignments().size());
+        assertEquals("Test 01", course.getAssignments().get(0).getAssignmentName());
+        assertEquals(20, course.getAssignments().get(0).getWeight());
+    }
+
+    @Test
+    public void testCourseRegisterStudent() {
+        department = new Department("computer science");
+        address = new Address(143, "Jasper Ave",
+                "Edmonton" , Address.Province.AB, "T5J3N2");
+        course = new Course("programing 1", 3, department);
+
+        course.addAssignment("Test 01", 50);
+        course.addAssignment("Test 02", 50);
+        Student student = new Student("Geewant Khanal", Student.Gender.MALE, address, department);
+
+        assertTrue(course.registerStudent(student));
+        assertEquals(1,course.getRegisteredStudents().size());
+        assertEquals(student,course.getRegisteredStudents().get(0));
     }
 }
