@@ -123,4 +123,48 @@ public class TestCourse {
         int[] average = course.calcStudentAverageScore();
         assertArrayEquals( new int[]{100, 100}, average);
     }
+
+    @Test
+    public void testCourseToSimplifiedString() {
+        department = new Department("computer science");
+        address = new Address(143, "Jasper Ave",
+                "Edmonton" , Address.Province.AB, "T5J3N2");
+        course = new Course("programing 1", 3, department);
+
+        String text = course.toSimplifiedString();
+        assertTrue(text.contains("C-D01-01"));
+        assertTrue(text.contains("Programing 1"));
+        assertTrue(text.contains("3.0"));
+        assertTrue(text.contains("Computer Science"));
+    }
+
+    @Test
+    public void testCourseToString() {
+        department = new Department("computer science");
+        address = new Address(143, "Jasper Ave",
+                "Edmonton" , Address.Province.AB, "T5J3N2");
+        course = new Course("programing 1", 3, department);
+
+        course.addAssignment("Test 01", 50);
+        course.addAssignment("Test 02", 50);
+        Student student = new Student("James", Student.Gender.MALE, address, department);
+        course.registerStudent(student);
+
+        String text = course.toString();
+        assertTrue(text.contains("C-D01-01"));
+        assertTrue(text.contains("Programing 1"));
+        assertTrue(text.contains("3.0"));
+        assertTrue(text.contains("Computer Science"));
+
+        // this part is for assignment
+        assertTrue(text.contains("Test 01"));
+        assertTrue(text.contains("Test 02"));
+
+        // this part is for the student that has name and student id
+        assertTrue(text.contains("S000001"));
+        assertTrue(text.contains("James"));
+
+        // this part is for the weights is they are valid
+        assertTrue(text.contains("total is 100%"));
+    }
 }

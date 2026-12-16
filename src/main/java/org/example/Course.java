@@ -242,14 +242,14 @@ public class Course {
         }
         // this part starts building the result
         String result = "Course ID:" + courseId + "\n";
-        result += ", Name:" + courseName + "\n";
-        result += ", Credits:" + credits + "\n";
+        result += "Course Name:" + courseName + "\n";
+        result += "Credits:" + credits + "\n";
         result+= "Department:" + deptName + "\n";
 
         // this adds the assignments
         result += "Assignments:\n";
         for (int i = 0; i < assignments.size(); i++) {
-            result += " " + registeredStudents.get(i).toSimplifiedString() + "\n";
+            result += " " + assignments.get(i) + "\n";
         }
 
         // this adds the student
